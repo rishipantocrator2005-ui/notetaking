@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Notes workspace">
+        <aside class="sidebar">
+          <div class="brand-row">
+            <h1>Notes</h1>
+            <div class="brand-actions">
+              <button class="icon-button" id="voiceButton" type="button" title="Voice commands" aria-label="Voice commands">
+                <span aria-hidden="true">Mic</span>
+              </button>
+              <button class="icon-button" id="newNoteButton" type="button" title="New note" aria-label="New note">+</button>
+            </div>
+          </div>
+
+          <label class="search-box">
+            <span class="sr-only">Search notes</span>
+            <input id="searchInput" type="search" placeholder="Search notes" autocomplete="off" />
+          </label>
+
+          <div class="voice-status" id="voiceStatus">Voice: say "new note", "save note", "title ...", or "content ..."</div>
+
+          <div class="note-list" id="noteList" aria-live="polite"></div>
+        </aside>
+
+        <section class="editor" aria-label="Note editor">
+          <form id="noteForm">
+            <div class="editor-toolbar">
+              <input id="titleInput" name="title" type="text" placeholder="Untitled note" maxlength="120" required />
+              <div class="toolbar-actions">
+                <button class="secondary-button" id="deleteButton" type="button">Delete</button>
+                <button class="primary-button" id="saveButton" type="submit">Save</button>
+              </div>
+            </div>
+
+            <textarea id="contentInput" name="content" placeholder="Start writing..." required></textarea>
+          </form>
+        </section>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
